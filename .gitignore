@@ -1,0 +1,15 @@
+/target/
+*.exe
+*.o
+*.pdb
+*.log
+*.ini
+*.csv
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+.env
+.env.*
+!.env.example
+node_modules/
+data/

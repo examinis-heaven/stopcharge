@@ -1,0 +1,19 @@
+[package]
+name = "stopcharge"
+version = "1.1.0"
+edition = "2021"
+description = "ASUS Battery Charge Limit GUI & persistent System Tray daemon in pure Rust"
+
+[lib]
+name = "stopcharge"
+path = "src/lib.rs"
+
+[[bin]]
+name = "StopCharge"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+strip = true
