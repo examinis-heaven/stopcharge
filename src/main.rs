@@ -64,6 +64,7 @@ const DT_CENTER: u32 = 0x0000_0001;
 const DT_RIGHT: u32 = 0x0000_0002;
 const DT_VCENTER: u32 = 0x0000_0004;
 const DT_SINGLELINE: u32 = 0x0000_0020;
+const DT_NOPREFIX: u32 = 0x0000_0800;
 const DT_END_ELLIPSIS: u32 = 0x0000_8000;
 const FW_NORMAL: i32 = 400;
 const FW_MEDIUM: i32 = 500;
@@ -1027,7 +1028,7 @@ unsafe fn draw_text(hdc: isize, text: &str, r: RectF, font: isize, color: u32, f
     SetTextColor(hdc, color);
     let wide = to_wide(text);
     let mut wr = r.to_win();
-    DrawTextW(hdc, wide.as_ptr(), -1, &mut wr, flags | DT_SINGLELINE | DT_END_ELLIPSIS);
+    DrawTextW(hdc, wide.as_ptr(), -1, &mut wr, flags | DT_SINGLELINE | DT_NOPREFIX | DT_END_ELLIPSIS);
     SelectObject(hdc, old_f);
 }
 
@@ -1753,7 +1754,7 @@ fn paint_ui(hwnd: isize) {
                 draw_text(hdc, "Buka File CSV", app.layout.btn_open_csv, fonts.small_bold, COL_TEXT, DT_CENTER | DT_VCENTER);
 
                 // CARD B: TABEL & ASISTEN KALIBRASI BATERAI
-                let cc = RectF { l: pad, t: s(402), r: w - pad, b: s(648) };
+                let cc = RectF { l: pad, t: s(402), r: w - pad, b: s(654) };
                 draw_round_box(hdc, cc, s(14), COL_CARD, Some(COL_BORDER));
 
                 draw_text(
@@ -1862,7 +1863,7 @@ fn paint_ui(hwnd: isize) {
                 draw_text(
                     hdc,
                     "Disarankan 3-6 bulan sekali agar pembacaan persentase tetap akurat.",
-                    RectF { l: inner_x, t: s(632), r: inner_x + inner_w, b: s(646) },
+                    RectF { l: inner_x, t: s(635), r: inner_x + inner_w, b: s(650) },
                     fonts.small,
                     COL_TEXT_MUTED,
                     DT_CENTER | DT_VCENTER,
